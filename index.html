@@ -3,18 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="GECOMCE AI Trade OS 2.0 — Deterministic AI Trade Security. The world's only Trade OS where compliance is mathematics." />
-  <title>GECOMCE AI Trade OS 2.0 | Absolute Trade Security</title>
+  <meta name="description" content="GECOMCE AI Trade OS 2.0 — The world's first Federated Trade OS where compliance is mathematics and trade is liberated from fear." />
+  <title>GECOMCE AI Trade OS 2.0 | Deterministic Trade Security</title>
   
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 
   <style>
-    /* --- Base Variables & Setup --- */
     :root {
       --navy: #2F3586; --navy-dk: #05060a; --orange: #F79332; --red: #ED1C24;
-      --white: #ffffff; --gray-50: #f8fafc; --gray-400: #94a3b8; --gray-800: #1e293b;
+      --white: #ffffff; --gray-50: #f8fafc; --gray-100: #f1f5f9; --gray-400: #94a3b8; --gray-800: #1e293b;
       --glass: rgba(255, 255, 255, 0.03);
     }
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -24,175 +24,215 @@
     .fade-up { opacity: 0; transform: translateY(30px); transition: all 0.8s ease-out; }
     .fade-up.visible { opacity: 1; transform: translateY(0); }
 
-    /* --- Typography & Buttons --- */
-    .hero { background: var(--navy-dk); color: white; padding: 220px 0 160px; position: relative; }
-    .hero-title { font-family: 'Bebas Neue'; font-size: clamp(60px, 12vw, 140px); line-height: 0.8; margin-bottom: 32px; letter-spacing: 1px; }
+    /* Nav */
+    .nav { position: fixed; top: 0; width: 100%; z-index: 1000; background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); border-bottom: 1px solid var(--gray-100); }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 80px; }
+
+    /* Typography & Buttons */
+    h1, h2, h3, h4 { font-family: 'Bebas Neue', sans-serif; letter-spacing: 1px; color: var(--navy-dk); }
+    .kicker { font-family: 'DM Mono', monospace; font-size: 13px; color: var(--orange); font-weight: 600; text-transform: uppercase; margin-bottom: 16px; letter-spacing: 2px; }
+    .btn { display: inline-flex; align-items: center; gap: 12px; padding: 18px 40px; border-radius: 12px; font-weight: 700; text-decoration: none; transition: 0.3s; cursor: pointer; border: none; font-size: 16px; }
+    .btn-orange { background: var(--orange); color: white; }
+    .btn-orange:hover { transform: scale(1.05); box-shadow: 0 10px 20px rgba(247,147,50,0.2); }
+
+    /* Hero */
+    .hero { background: var(--navy-dk); color: white; padding: 220px 0 140px; position: relative; }
+    .hero::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 6px; background: linear-gradient(90deg, var(--navy), var(--orange), var(--red)); }
+    .hero-title { font-size: clamp(64px, 12vw, 130px); line-height: 0.85; margin-bottom: 32px; color: white; }
     .hero-title em { font-style: normal; color: var(--orange); }
-    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 12px; padding: 22px 52px; border-radius: 14px; font-weight: 700; text-decoration: none; transition: 0.3s; font-size: 18px; border: none; cursor: pointer; }
-    .btn-orange { background: var(--orange); color: white; box-shadow: 0 15px 30px rgba(247,147,50,0.3); }
-    .btn-orange:hover { transform: scale(1.05); }
 
-    /* --- Sections & Cards --- */
-    section { padding: 140px 0; }
-    .kicker { font-family: 'DM Mono'; font-size: 13px; color: var(--orange); text-transform: uppercase; letter-spacing: 3px; margin-bottom: 20px; display: block; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
-    .card { background: var(--gray-50); padding: 50px; border-radius: 24px; transition: 0.4s; border: 1px solid transparent; }
-    .card:hover { border-color: var(--navy); background: white; transform: translateY(-10px); box-shadow: 0 30px 60px rgba(0,0,0,0.05); }
+    /* Pain Section */
+    .pain-section { padding: 120px 0; background: var(--gray-50); }
+    .persona-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 60px; }
+    .persona-card { background: white; padding: 40px; border-radius: 24px; border: 1px solid var(--gray-100); }
+    .pain-tag { color: var(--red); font-size: 12px; font-weight: 700; font-family: 'DM Mono'; }
 
-    /* --- GCP Style High-End CSS Graphics --- */
-    .image-placeholder { 
-      background: var(--navy-dk); 
-      border-radius: 20px; 
-      position: relative; 
-      overflow: hidden; 
-      padding: 80px 0; 
-      margin-bottom: 60px; 
-      border: 1px solid rgba(255,255,255,0.05);
-    }
-    
-    .gcp-grid-bg {
-      position: absolute;
-      top: 0; left: 0; width: 100%; height: 100%;
-      background-image: 
-        linear-gradient(rgba(47, 53, 134, 0.15) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(47, 53, 134, 0.15) 1px, transparent 1px);
-      background-size: 40px 40px;
-      mask-image: radial-gradient(circle at center, black, transparent 80%);
-      -webkit-mask-image: radial-gradient(circle at center, black, transparent 80%);
-      z-index: 0;
-    }
+    /* Transformation (Before/After) */
+    .trans-section { padding: 120px 0; background: var(--navy-dk); color: white; }
+    .trans-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 30px; margin-top: 60px; }
+    .trans-card { background: rgba(255,255,255,0.03); padding: 30px; border-radius: 16px; border: 1px solid rgba(255,255,255,0.1); }
 
-    .kernel-visual {
-      width: 280px; height: 280px;
-      position: relative;
-      margin: 0 auto;
-      background: radial-gradient(circle, rgba(247, 147, 50, 0.05) 0%, transparent 70%);
-      display: flex; align-items: center; justify-content: center;
-      z-index: 1;
-    }
+    /* Architecture (The Liberation Engine) */
+    .arch-section { padding: 140px 0; background: var(--white); }
+    .engine-box { background: var(--navy-dk); color: white; padding: 60px; border-radius: 32px; margin-top: 60px; position: relative; overflow: hidden; }
+    .engine-graphic { position: absolute; right: -100px; top: -50px; opacity: 0.1; font-size: 400px; color: var(--orange); }
 
-    .kernel-ring {
-      position: absolute;
-      border: 1px solid rgba(247, 147, 50, 0.3);
-      border-radius: 50%;
-      animation: rotate-sync 12s linear infinite;
-    }
+    /* Industry Scenarios */
+    .industry-section { padding: 120px 0; background: var(--gray-50); }
+    .scenario-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .scenario-card { background: white; padding: 32px; border-radius: 20px; box-shadow: 0 4px 20px rgba(0,0,0,0.03); }
 
-    .ring-1 { width: 100%; height: 100%; border-style: dashed; }
-    .ring-2 { width: 70%; height: 70%; border-width: 2px; border-color: rgba(47, 53, 134, 0.8); animation-direction: reverse; animation-duration: 15s; }
-    .ring-3 { width: 45%; height: 45%; background: rgba(247, 147, 50, 0.05); border: 1px solid var(--orange); }
+    /* Philosophy */
+    .phi-section { padding: 120px 0; background: var(--navy-dk); color: white; }
+    .phi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
 
-    @keyframes rotate-sync {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
+    footer { padding: 80px 0; background: #000; color: rgba(255,255,255,0.3); text-align: center; }
 
-    .scanner-line {
-      position: absolute;
-      top: 0; left: 0; width: 100%; height: 3px;
-      background: linear-gradient(90deg, transparent, rgba(247, 147, 50, 0.8), transparent);
-      animation: scan 4s ease-in-out infinite;
-      z-index: 2;
-    }
-
-    @keyframes scan {
-      0% { top: -10%; opacity: 0; }
-      10% { opacity: 1; }
-      90% { opacity: 1; }
-      100% { top: 110%; opacity: 0; }
-    }
+    /* CSS Graphics from previous discussion */
+    .gcp-grid-bg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-image: linear-gradient(rgba(47, 53, 134, 0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(47, 53, 134, 0.1) 1px, transparent 1px); background-size: 40px 40px; mask-image: radial-gradient(circle at center, black, transparent 80%); z-index: 0; }
   </style>
 </head>
 <body>
 
+  <nav class="nav">
+    <div class="container nav-inner">
+      <div style="font-size: 24px; font-weight: 700; color: var(--navy); font-family: 'Bebas Neue';">GECOMCE OS</div>
+      <ul style="display: flex; gap: 30px; list-style: none;" class="nav-links">
+        <li><a href="#transformation" style="text-decoration: none; color: var(--gray-800); font-weight: 600; font-size: 14px;">Transformation</a></li>
+        <li><a href="#engine" style="text-decoration: none; color: var(--gray-800); font-weight: 600; font-size: 14px;">Architecture</a></li>
+        <li><a href="#scenarios" style="text-decoration: none; color: var(--gray-800); font-weight: 600; font-size: 14px;">Industries</a></li>
+      </ul>
+      <a href="#cta" class="btn btn-orange" style="padding: 10px 24px; font-size: 13px;">Experience Demo</a>
+    </div>
+  </nav>
+
   <header class="hero">
     <div class="container fade-up">
-      <span class="kicker">GCP Start Tier Official Applicant</span>
+      <span class="kicker">The Mathematical Core of Global Trade</span>
       <h1 class="hero-title">Deterministic AI<br/><em>Trade Security</em></h1>
       <p style="font-size: 26px; color: var(--gray-400); max-width: 850px; margin-bottom: 60px; font-weight: 300;">
-        Compliance is not a matter of probability; <strong>it is mathematics.</strong> We eliminate the risk of human error through an automated OS core.
+        Trade compliance is not a matter of probability; <strong>it is mathematics.</strong> We eliminate human error through an automated OS core.
       </p>
       <div style="display: flex; gap: 24px;">
-        <a href="#arch" class="btn btn-orange">Explore Architecture</a>
-        <a href="mailto:ceo@gecomce.com" class="btn" style="background: var(--glass); color: white; border: 1px solid rgba(255,255,255,0.2);">Request Pre-Seed Pitch</a>
+        <a href="#engine" class="btn btn-orange">Explore Rule Engine</a>
+        <a href="#cta" class="btn" style="background: var(--glass); color: white; border: 1px solid rgba(255,255,255,0.2);">Request Risk Audit</a>
       </div>
     </div>
   </header>
 
-  <section id="arch">
+  <section class="pain-section">
     <div class="container fade-up">
-      <div style="text-align: center; margin-bottom: 80px;">
-        <span class="kicker">System Architecture</span>
-        <h2 style="font-size: 64px; font-family: 'Bebas Neue'; color: var(--navy-dk);">The Invisible Engine of Global Trust</h2>
+      <span class="kicker">The Cost of Uncertainty</span>
+      <h2 style="font-size: 56px;">Why Trade Participants Live in Fear</h2>
+      <div class="persona-grid">
+        <div class="persona-card">
+          <span class="pain-tag">OPERATIONS</span>
+          <h3 style="font-size: 28px; margin: 15px 0;">The Fear of Error</h3>
+          <p style="color: var(--gray-400); font-size: 14px;">"Will I misclassify this HS code? Is the FDPR check accurate? One mistake could halt our entire supply chain."</p>
+        </div>
+        <div class="persona-card" style="border-top: 4px solid var(--navy);">
+          <span class="pain-tag" style="color: var(--navy);">COMPLIANCE</span>
+          <h3 style="font-size: 28px; margin: 15px 0;">The Burden of Proof</h3>
+          <p style="color: var(--gray-400); font-size: 14px;">"Regulations change faster than we can track. How do we provide immutable evidence to auditors and regulators?"</p>
+        </div>
+        <div class="persona-card">
+          <span class="pain-tag" style="color: var(--orange);">CXO</span>
+          <h3 style="font-size: 28px; margin: 15px 0;">The Barrier to Scale</h3>
+          <p style="color: var(--gray-400); font-size: 14px;">"Expansion is restricted by our reliance on human experts. How do we scale globally without multiplying our risk?"</p>
+        </div>
       </div>
+    </div>
+  </section>
+
+  <section class="trans-section" id="transformation">
+    <div class="container fade-up">
+      <h2 style="font-size: 56px; color: white; text-align: center;">From Chaos to Absolute Control</h2>
+      <div class="trans-grid">
+        <div class="trans-card">
+          <p style="text-decoration: line-through; color: var(--gray-400);">Regulatory Fear</p>
+          <p style="font-size: 24px; font-weight: 700; color: var(--orange);">Deterministic Safety</p>
+        </div>
+        <div class="trans-card">
+          <p style="text-decoration: line-through; color: var(--gray-400);">Document Hell</p>
+          <p style="font-size: 24px; font-weight: 700; color: var(--orange);">Automated Generation</p>
+        </div>
+        <div class="trans-card">
+          <p style="text-decoration: line-through; color: var(--gray-400);">System Disconnect</p>
+          <p style="font-size: 24px; font-weight: 700; color: var(--orange);">Universal Interoperability</p>
+        </div>
+        <div class="trans-card" style="border: 1px solid var(--orange);">
+          <p style="text-decoration: line-through; color: var(--gray-400);">Luck-based Trade</p>
+          <p style="font-size: 24px; font-weight: 700; color: var(--orange);">Structural Sovereignty</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="arch-section" id="engine">
+    <div class="container fade-up">
+      <span class="kicker">The Structural Liberation Device</span>
+      <h2 style="font-size: 64px;">Vertex AI Gemini × 17-Layer OS</h2>
+      <p style="font-size: 20px; color: var(--gray-400); max-width: 800px;">
+        GECOMCE OS isn't an app; it's a structural engine. <strong>275 specialized AI agents</strong> working across <strong>17 distinct layers</strong> to automate the interpretation, execution, and verification of global trade norms.
+      </p>
       
-      <div class="image-placeholder">
-        <div class="gcp-grid-bg"></div>
-        <div class="kernel-visual">
-          <div class="kernel-ring ring-1"></div>
-          <div class="kernel-ring ring-2"></div>
-          <div class="kernel-ring ring-3"></div>
-          <div style="color: var(--orange); font-family: 'DM Mono'; font-size: 16px; z-index: 2; font-weight: 700; letter-spacing: 2px;">OS KERNEL</div>
-        </div>
-        <div class="scanner-line"></div>
-      </div>
-
-      <div class="grid-3">
-        <div class="card">
-          <span style="color: var(--orange); font-family: 'DM Mono'; font-weight: 700; font-size: 14px;">LEVEL 01</span>
-          <h3 style="font-size: 28px; font-family: 'Bebas Neue'; letter-spacing: 1px; color: var(--navy-dk); margin: 15px 0;">AI-Native Foundation</h3>
-          <p style="color: var(--gray-600);">Translating chaotic natural language into structured mathematical rules.</p>
-        </div>
-        <div class="card" style="border-top: 4px solid var(--navy);">
-          <span style="color: var(--orange); font-family: 'DM Mono'; font-weight: 700; font-size: 14px;">LEVEL 02</span>
-          <h3 style="font-size: 28px; font-family: 'Bebas Neue'; letter-spacing: 1px; color: var(--navy-dk); margin: 15px 0;">Deterministic Kernel</h3>
-          <p style="color: var(--gray-600);">Integrating logic, trust, and multi-party sync into a single immutable core.</p>
-        </div>
-        <div class="card">
-          <span style="color: var(--orange); font-family: 'DM Mono'; font-weight: 700; font-size: 14px;">LEVEL 03</span>
-          <h3 style="font-size: 28px; font-family: 'Bebas Neue'; letter-spacing: 1px; color: var(--navy-dk); margin: 15px 0;">Automation Layer</h3>
-          <p style="color: var(--gray-600);">Delivering zero-error fulfillment for enterprises, banks, and customs.</p>
+      <div class="engine-box">
+        <i class="fa-solid fa-microchip engine-graphic"></i>
+        <div style="position: relative; z-index: 1;">
+          <h3 style="color: var(--orange); font-size: 32px;">The Invisible Engine of Trust</h3>
+          <ul style="list-style: none; margin-top: 30px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+            <li><i class="fa-solid fa-check" style="color: var(--orange);"></i> <strong>MRR Kernel:</strong> Turning norms into machine logic.</li>
+            <li><i class="fa-solid fa-check" style="color: var(--orange);"></i> <strong>GEL Ledger:</strong> Immutable proof of compliance.</li>
+            <li><i class="fa-solid fa-check" style="color: var(--orange);"></i> <strong>MPWE Sync:</strong> Real-time multi-party state machine.</li>
+            <li><i class="fa-solid fa-check" style="color: var(--orange);"></i> <strong>IRC-AI:</strong> Accountable human-in-the-loop approval.</li>
+          </ul>
         </div>
       </div>
     </div>
   </section>
 
-  <section style="background: var(--gray-50);">
+  <section class="industry-section" id="scenarios">
     <div class="container fade-up">
-      <h2 style="font-size: 56px; font-family: 'Bebas Neue'; color: var(--navy-dk); text-align: center; margin-bottom: 80px;">Tailored Liberation</h2>
-      <div class="grid-3">
-        <div class="card" style="background: white; border: 1px solid #e5e7eb;">
-          <h4 style="color: var(--red); font-family: 'DM Mono'; letter-spacing: 1px;">OPERATIONS</h4>
-          <p style="font-weight: 700; font-size: 18px; color: var(--navy-dk); margin: 24px 0;">“Escape the fear of mistakes. AI catches risks before they manifest.”</p>
-          <a href="#" style="font-size: 14px; font-weight: 700; color: var(--navy); text-decoration: none;">Try Auto-Doc Generation →</a>
+      <h2 style="font-size: 56px; text-align: center; margin-bottom: 60px;">Industry-Specific Liberation</h2>
+      <div class="scenario-grid">
+        <div class="scenario-card">
+          <h4 style="font-size: 22px; color: var(--navy);">Semiconductors</h4>
+          <p style="font-size: 14px; margin-top: 10px;">Automated EAR/FDPR determination. Move from interpretation to calculation.</p>
         </div>
-        <div class="card" style="background: white; border: 1px solid #e5e7eb;">
-          <h4 style="color: var(--navy); font-family: 'DM Mono'; letter-spacing: 1px;">COMPLIANCE</h4>
-          <p style="font-weight: 700; font-size: 18px; color: var(--navy-dk); margin: 24px 0;">“Compliance is math, not probability. We guarantee your integrity.”</p>
-          <a href="#" style="font-size: 14px; font-weight: 700; color: var(--navy); text-decoration: none;">Verify Rule Engine →</a>
+        <div class="scenario-card">
+          <h4 style="font-size: 22px; color: var(--navy);">Battery & EV</h4>
+          <p style="font-size: 14px; margin-top: 10px;">IRA mineral traceability and automated reporting for OEM compliance.</p>
         </div>
-        <div class="card" style="background: white; border: 1px solid #e5e7eb;">
-          <h4 style="color: var(--orange); font-family: 'DM Mono'; letter-spacing: 1px;">CXO</h4>
-          <p style="font-weight: 700; font-size: 18px; color: var(--navy-dk); margin: 24px 0;">“Trade is structure, not luck. Our OS redefines your market moat.”</p>
-          <a href="#" style="font-size: 14px; font-weight: 700; color: var(--navy); text-decoration: none;">Analyze Scalability →</a>
+        <div class="scenario-card">
+          <h4 style="font-size: 22px; color: var(--navy);">Iron & Steel</h4>
+          <p style="font-size: 14px; margin-top: 10px;">CBAM carbon footprinting and reporting with 0% error rate.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <footer style="background: var(--navy-dk); color: white; padding: 100px 0; text-align: center;">
+  <section class="phi-section">
     <div class="container fade-up">
-      <h2 style="font-family: 'Bebas Neue'; font-size: 56px; color: var(--white); margin-bottom: 10px; letter-spacing: 2px;">May 12, 2026</h2>
-      <p style="color: var(--orange); font-family: 'DM Mono'; font-weight: 700; letter-spacing: 3px; margin-bottom: 40px;">THE OFFICIAL LAUNCH OF GECOMCE INC.</p>
-      <p style="max-width: 600px; margin: 0 auto 60px; color: var(--gray-400); font-size: 18px;">Join the Pre-Seed round of the world's first institutional-grade Trade OS.</p>
-      <p style="font-weight: 700; font-size: 20px;">JOO, MOONSOON</p>
-      <p style="font-size: 14px; color: var(--gray-400);">Founder & CEO</p>
-      <p style="font-size: 14px; color: var(--orange); margin-top: 15px; font-family: 'DM Mono';">ceo@gecomce.com | +82 10-3021-1230</p>
+      <h2 style="font-size: 56px; color: white; text-align: center; margin-bottom: 60px;">The Soul of the OS</h2>
+      <div class="phi-grid">
+        <div style="font-size: 18px; line-height: 2;">
+          <p>• Norms are Math, not Probability.</p>
+          <p>• Trade is Structure, not Prediction.</p>
+          <p>• OS takes Responsibility, not People.</p>
+        </div>
+        <div style="font-size: 18px; line-height: 2;">
+          <p>• Errors are System Failures.</p>
+          <p>• Documents are System-Generated.</p>
+          <p>• Interoperability is Survival.</p>
+        </div>
+        <div style="font-size: 18px; line-height: 2;">
+          <p>• Accountability is Automation.</p>
+          <p>• Compliance is Competitiveness.</p>
+          <p>• Trust starts with People.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="cta" style="padding: 140px 0; text-align: center;">
+    <div class="container fade-up">
+      <h2 style="font-size: 64px; margin-bottom: 30px;">Reclaim Your Trade Sovereignty</h2>
+      <p style="font-size: 20px; color: var(--gray-400); margin-bottom: 50px;">The era of fear-based trade is over. Experience the deterministic future.</p>
+      <div style="display: flex; justify-content: center; gap: 20px;">
+        <a href="mailto:ceo@gecomce.com" class="btn btn-orange">Request Strategic Audit</a>
+        <a href="#" class="btn" style="background: var(--navy-dk); color: white;">Expert Consultation</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p>© 2026 GECOMCE Inc. All rights reserved. | Built on Google Cloud Infrastructure.</p>
+      <p style="margin-top: 10px; font-size: 11px; opacity: 0.5;">ISO 20022 & UN/CEFACT Standards | Deterministic AI Trade OS 2.0</p>
     </div>
   </footer>
 
   <script>
-    // Smooth scroll reveal animation
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
     }, { threshold: 0.1 });
